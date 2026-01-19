@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/static/style.css">
+<title>Smart Invoice Mobile</title>
+</head>
+<body>
+<h2>Smart Invoice</h2>
+
+<form method="POST" action="/add">
+  <input name="customer" placeholder="Customer Name" required>
+  <input name="amount" placeholder="Amount (₦)" required>
+  <button type="submit">Create Invoice</button>
+</form>
+
+<h3>Invoices</h3>
+<ul>
+  {% for invoice in invoices %}
+    <li>
+      {{ invoice[1] }} - ₦{{ invoice[2] }} ({{ invoice[3] }})
+    </li>
+  {% endfor %}
+</ul>
+</body>
+</html>
